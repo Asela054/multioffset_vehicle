@@ -1,33 +1,40 @@
-<nav class="topnav navbar navbar-expand shadow navbar-light bg-white" id="sidenavAccordion">
-<a class="navbar-brand d-none d-sm-block" href="#"><i class=""></i>Vehicle Management System</a><button class="btn btn-icon btn-transparent-dark order-1 order-lg-0 mr-lg-2" id="sidebarToggle" href="#"><i data-feather="menu"></i></button>
-    <ul class="navbar-nav align-items-center ml-auto">
-        <li class="nav-item dropdown no-caret mr-3 dropdown-user">
-            <!-- <div id="ex4">
-                <span class="p1 fa-stack fa-2x has-badge" data-count="4">
-                    <i class="p3 fa fa-shopping-cart fa-stack-1x xfa-inverse" data-count="4b"></i>
-                </span>
-            </div> -->
-            <a class="btn btn-icon btn-transparent-dark dropdown-toggle" id="navbarDropdownUserImage" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="far fa-user"></i></a>
-            <div class="dropdown-menu dropdown-menu-right border-0 shadow animated--fade-in-up" aria-labelledby="navbarDropdownUserImage">
-                <h6 class="dropdown-header d-flex align-items-center">
-                    <img class="dropdown-user-img" src="<?php echo base_url() ?>images/user.jpg" />
-                    <div class="dropdown-user-details">
-                        <div class="dropdown-user-details-name"><?php echo ucfirst($_SESSION['name']); ?></div>
-                        <div class="dropdown-user-details-email"><?php echo $_SESSION['typename']; ?></div>
-                    </div>
-                </h6>
-                <div class="dropdown-divider"></div>
-<!--
-                <a class="dropdown-item" href="#!">
-                    <div class="dropdown-item-icon"><i data-feather="settings"></i></div>
-                    Account
-                </a>
--->
-                <a class="dropdown-item" href="<?php echo base_url() ?>Welcome/Logout">
-                    <div class="dropdown-item-icon"><i data-feather="log-out"></i></div>
-                    Logout
-                </a>
+<?php
+$username = ucfirst($_SESSION['name']);
+$words = preg_split('/\s+/', trim($username));
+$initials = strtoupper(substr($words[0], 0, 1) . (count($words) > 1 ? substr(end($words), 0, 1) : ''));
+?>
+<nav class="topnav navbar navbar-expand navbar-light bg-white" id="sidenavAccordion">
+    <a class="navbar-brand mo-brand" href="<?php echo base_url() ?>Welcome/Dashboard">
+        <span class="mo-brand-icon"><i class="fas fa-print"></i></span>
+        <span>Multi Offset Printers<small>(Pvt) Ltd</small></span>
+    </a>
+    <button type="button" class="btn btn-icon" id="sidebarToggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+    <div class="mo-clock">
+        <i class="far fa-calendar-alt"></i>
+        <strong id="moTime"></strong>
+        <span id="moDate"></span>
+    </div>
+    <div class="mo-actions">
+        <i class="far fa-bell mo-bell" title="Notifications"></i>
+        <div class="dropdown">
+            <button type="button" class="mo-avatar" data-toggle="dropdown" aria-label="Account"><?php echo $initials ?></button>
+            <div class="dropdown-menu dropdown-menu-right">
+                <h6 class="dropdown-header"><?php echo $username ?><br><small><?php echo $_SESSION['typename']; ?></small></h6>
+                <a class="dropdown-item" href="<?php echo base_url() ?>Welcome/Logout">Logout</a>
             </div>
-        </li>
-    </ul>
+        </div>
+    </div>
 </nav>
+<button type="button" class="mo-collapse" aria-label="Collapse menu"
+    onclick="document.getElementById('sidebarToggle').click()"><i class="fas fa-chevron-left"></i></button>
+<script>
+    (function () {
+        function tick() {
+            var now = new Date();
+            document.getElementById('moTime').textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            document.getElementById('moDate').textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+        tick();
+        setInterval(tick, 10000);
+    })();
+</script>
