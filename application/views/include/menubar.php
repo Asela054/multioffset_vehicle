@@ -159,9 +159,15 @@ $permissionallowed = array_unique($permissionallowed);
         </div>
     </div>
     <div class="sidenav-footer">
+        <?php
+        $words = preg_split('/\s+/', trim($_SESSION['name']));
+        $initials = strtoupper(substr($words[0], 0, 1) . (count($words) > 1 ? substr(end($words), 0, 1) : ''));
+        ?>
+        <span class="mo-avatar"><?php echo $initials; ?></span>
         <div class="sidenav-footer-content">
             <div class="sidenav-footer-subtitle">Logged in as:</div>
             <div class="sidenav-footer-title"><?php echo ucfirst($_SESSION['name']); ?></div>
         </div>
+        <a class="mo-logout" href="<?php echo base_url() ?>Welcome/Logout" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
     </div>
 </nav>
